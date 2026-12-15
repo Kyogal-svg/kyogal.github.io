@@ -1,0 +1,17 @@
+{
+  "name": "LM Auditoria EAN",
+  "short_name": "LM EAN",
+  "description": "Leitor EAN, consulta offline LM-EAN e registro de auditoria em gôndola.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0e1217",
+  "theme_color": "#78be20",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

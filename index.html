@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#78be20" />
+  <title>LM Auditoria EAN · PWA</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="badge">LM</span>
+      <span>Auditoria EAN</span>
+    </div>
+    <span id="net-status" class="status-pill">Offline-ready</span>
+  </header>
+
+  <main>
+    <section id="view-scan" class="tab-view">
+      <div class="card">
+        <h2>Loja ativa e câmera</h2>
+        <label for="loja-select">Loja selecionada (operador)</label>
+        <input id="loja-select" type="text" value="São Bernardo" placeholder="Ex.: São Bernardo" />
+        <div class="row">
+          <button id="btn-cam-start" class="primary">📷 Ler código (câmera)</button>
+          <button id="btn-cam-stop" class="hidden">⏹ Parar câmera</button>
+        </div>
+        <video id="cam-video" playsinline muted></video>
+        <p id="cam-msg" class="hint"></p>
+      </div>
+
+      <div class="card">
+        <h2>Busca manual LM ↔ EAN</h2>
+        <label for="manual-code">Código LM, EAN-8, UPC-A ou EAN-13</label>
+        <div class="row">
+          <input id="manual-code" type="text" inputmode="numeric" placeholder="Digite ou bipe o código" />
+          <button id="btn-search" style="flex:0 0 auto">🔎 Buscar</button>
+        </div>
+        <div id="scan-result"></div>
+      </div>
+    </section>
+
+    <section id="view-catalog" class="tab-view hidden">
+      <div class="card">
+        <h2>Catálogo offline (IndexedDB)</h2>
+        <p id="cat-stats" class="hint">Carregando...</p>
+        <label for="cat-file" style="margin-top:10px">Importar CSV (colunas: lm, ean, descricao) ou JSON</label>
+        <input id="cat-file" type="file" accept=".csv,.json,text/csv,application/json" />
+        <div class="row">
+          <button id="btn-cat-export">⬇ Exportar catálogo JSON</button>
+          <button id="btn-cat-clear" class="danger">🗑 Limpar catálogo</button>
+        </div>
+        <p id="cat-msg" class="hint"></p>
+      </div>
+
+      <div class="card">
+        <h2>Pesquisar no catálogo</h2>
+        <input id="cat-query" type="text" placeholder="Filtrar por LM, EAN ou descrição" />
+        <div id="cat-list"></div>
+      </div>
+    </section>
+
+    <section id="view-queue" class="tab-view hidden">
+      <div class="card">
+        <h2>Fila de auditoria offline</h2>
+        <p id="queue-stats" class="hint">0 registros</p>
+        <div class="row" style="margin-top:10px">
+          <button id="btn-exp-csv" class="primary">📄 Exportar CSV</button>
+          <button id="btn-exp-json">⬇ Exportar JSON</button>
+          <button id="btn-queue-clear" class="danger">🗑 Limpar fila</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Leituras recentes</h2>
+        <div id="queue-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Navegação principal">
+    <button data-tab="scan" class="active">📷 Leitura</button>
+    <button data-tab="catalog">📦 Catálogo</button>
+    <button data-tab="queue">📋 Auditoria</button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>
